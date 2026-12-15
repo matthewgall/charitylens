@@ -339,8 +339,11 @@ func (h *CharityHandler) searchByName(query string, limit int, offset int) ([]mo
 		Offset(uint64(offset)).
 		ToSql()
 
+	var rows *sql.Rows
 	resultStart := time.Now()
-	rows, err := h.DB.Query(resultSQL, resultArgs...)
+	if err == nil {
+		rows, err = h.DB.Query(resultSQL, resultArgs...)
+	}
 	resultQueryDuration := time.Since(resultStart)
 
 	var charities []models.Charity
